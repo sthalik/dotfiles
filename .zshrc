@@ -13,7 +13,8 @@ if test -z "$LC_ALL" && test -z "$LC_TIME"; then
     export LC_ALL=C.UTF-8
 fi
 
-case "$TERM" in *256color) export COLORTERM=24bit;; esac
+#case "$TERM" in *256color) export COLORTERM=24bit;; esac
+case "$TERM" in *256color) export COLORTERM=truecolor;; esac
 
 export CMAKE_COLOR_DIAGNOSTICS=1
 
@@ -421,8 +422,8 @@ fi
 case "$OS" in
     Windows_NT)
         umask 022
-        #compdef -d start
-        compdef _nice start
+        compdef -d start
+        #compdef _nice start
         compdef _nice vc
         compdef _nice msvc
         compdef _nice msvc64
@@ -508,6 +509,10 @@ fi
 
 if which rg &>/dev/null; then
     compdef rg=_rg
+fi
+
+if which gh &>/dev/null; then
+    autoload -U _gh
 fi
 
 zmodload -i zsh/mapfile
